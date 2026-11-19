@@ -139,7 +139,7 @@ Deno.serve(async (req) => {
     const { data: esAdmin } = await caller.rpc("is_admin");
     if (esAdmin !== true) return json(403, { error: "Solo un Admin puede realizar esta acción" });
   }
-  if (esCron && !["cron", "chats", "probar", "simular"].includes(action)) return json(400, { error: "Acción no permitida con la clave interna" });
+  if (esCron && !["cron", "chats", "probar", "simular", "ejemplo"].includes(action)) return json(400, { error: "Acción no permitida con la clave interna" });
 
   if (!botToken) return json(500, { error: "Falta el secreto TELEGRAM_BOT_TOKEN en la función" });
 
@@ -162,6 +162,27 @@ Deno.serve(async (req) => {
     if (action === "probar") {
       if (!cfg.chat_id) return json(400, { error: "Aún no hay un chat_id configurado" });
       await telegram(botToken, "sendMessage", { chat_id: cfg.chat_id, parse_mode: "HTML", text: "✅ <b>Prueba de notificaciones</b>\nEl bot de Onboarding está conectado correctamente." });
+      return json(200, { enviado: true });
+    }
+
+    if (action === "ejemplo") {
+      if (!cfg.chat_id) return json(400, { error: "Aún no hay un chat_id configurado" });
+      // Mensaje de muestra con datos inventados: no lee la base ni registra nada.
+      const lima = new Date(Date.now() - 5 * 3600000);
+      const dia = (n: number) => new Date(lima.getTime() + n * 86400000).toISOString().slice(0, 10);
+      const f = (id: number, nombre: string, area: string, etapa: number, dias: number): Fila =>
+        ({ colaborador_id: id, nombre, area, empresa: null, etapa, fecha_objetivo: dia(dias), dias });
+      const muestra = {
+        prox: [
+          { f: f(1, "ANA LUCIA PEREZ RAMOS", "Logística", 15, 3), clave: "" },
+          { f: f(2, "JUAN CARLOS TORRES DIAZ", "Comercial", 60, 1), clave: "" },
+        ],
+        hoy: [{ f: f(3, "MARIA ELENA SOTO VEGA", "SSOMA", 30, 0), clave: "" }],
+        venc: [{ f: f(4, "PEDRO LUIS GOMEZ RIOS", "Contabilidad", 30, -4), clave: "" }],
+      };
+      const msgs = construir(muestra, cfg);
+      msgs[0] = "🧪 <b>EJEMPLO</b> · así se verán los avisos (datos de muestra)\n\n" + msgs[0];
+      for (const t of msgs) await telegram(botToken, "sendMessage", { chat_id: cfg.chat_id, parse_mode: "HTML", text: t, disable_web_page_preview: true });
       return json(200, { enviado: true });
     }
 
