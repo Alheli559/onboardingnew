@@ -139,7 +139,7 @@ Deno.serve(async (req) => {
     const { data: esAdmin } = await caller.rpc("is_admin");
     if (esAdmin !== true) return json(403, { error: "Solo un Admin puede realizar esta acción" });
   }
-  if (esCron && action !== "cron") return json(400, { error: "Acción no permitida para la tarea programada" });
+  if (esCron && !["cron", "chats", "probar", "simular"].includes(action)) return json(400, { error: "Acción no permitida con la clave interna" });
 
   if (!botToken) return json(500, { error: "Falta el secreto TELEGRAM_BOT_TOKEN en la función" });
 
