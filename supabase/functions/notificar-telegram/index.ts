@@ -79,7 +79,7 @@ function seleccionar(filas: Fila[], cfg: Cfg) {
 
 function construir(sel: ReturnType<typeof seleccionar>, cfg: Cfg): string[] {
   const nombre = (f: Fila) => esc(cfg.mostrar_nombres ? f.nombre : iniciales(f.nombre));
-  const linea = (f: Fila, detalle: string) => `• ${nombre(f)} · ${esc(f.area ?? "—")} · <b>Día ${f.etapa}</b> — ${detalle}`;
+  const linea = (f: Fila, detalle: string) => `• ${nombre(f)} · ${esc(f.empresa ?? "—")} · ${esc(f.area ?? "—")} · <b>Día ${f.etapa}</b> — ${detalle}`;
   const bloques: string[][] = [];
   if (sel.prox.length) {
     bloques.push(["📅 <b>Próximas encuestas</b>", ...sel.prox.map(({ f }) =>
@@ -171,7 +171,7 @@ Deno.serve(async (req) => {
       const lima = new Date(Date.now() - 5 * 3600000);
       const dia = (n: number) => new Date(lima.getTime() + n * 86400000).toISOString().slice(0, 10);
       const f = (id: number, nombre: string, area: string, etapa: number, dias: number): Fila =>
-        ({ colaborador_id: id, nombre, area, empresa: null, etapa, fecha_objetivo: dia(dias), dias });
+        ({ colaborador_id: id, nombre, area, empresa: ["Friopacking", "Frioteam", "Coldtainer", "Hermética"][id - 1], etapa, fecha_objetivo: dia(dias), dias });
       const muestra = {
         prox: [
           { f: f(1, "ANA LUCIA PEREZ RAMOS", "Logística", 15, 3), clave: "" },
