@@ -23,35 +23,3 @@ export const ABIER = {
 };
 export const TEMAS = ['Accesos y herramientas', 'Acompañamiento de jefatura', 'Adaptación al puesto', 'Ambiente laboral', 'Apoyo del equipo', 'Aprendizaje', 'Autonomía', 'Capacitación', 'Carga de trabajo y plazos', 'Claridad de funciones', 'Comunicación interna', 'Confianza y seguridad', 'Equilibrio y bienestar', 'Espacio de trabajo', 'Expectativas del puesto', 'Inducción y traspaso', 'Iniciativa propia', 'Integración con el equipo', 'Línea de carrera', 'Motivación y compromiso', 'Procedimientos del área', 'Reconocimiento', 'Retroalimentación', 'Sin observaciones', 'Trato entre compañeros'];
 export const AREAS = ['Ingeniería', 'Operaciones', 'Administración y Finanzas', 'Comercial'];
-
-// Alternativas de respuesta propias de cada pregunta de escala, de 1 a 5, en el mismo orden que CERR.
-export const ALTERN = {
-  15: [
-    ['Muy mal recibido/a', 'Mal recibido/a', 'Regular', 'Bien recibido/a', 'Muy bien recibido/a'],
-    ['Nada claras', 'Poco claras', 'Medianamente claras', 'Claras', 'Muy claras'],
-    ['Muy inadecuados', 'Inadecuados', 'Regulares', 'Adecuados', 'Muy adecuados'],
-    ['Ninguna confianza', 'Poca confianza', 'Algo de confianza', 'Bastante confianza', 'Mucha confianza'],
-    ['No coincide nada', 'Coincide poco', 'Coincide en parte', 'Coincide bastante', 'Coincide totalmente'],
-  ],
-  30: [
-    ['Nada integrado/a', 'Poco integrado/a', 'Medianamente integrado/a', 'Integrado/a', 'Muy integrado/a'],
-    ['Nada útil', 'Poco útil', 'Medianamente útil', 'Útil', 'Muy útil'],
-    ['No comprendo nada', 'Comprendo poco', 'Comprendo en parte', 'Comprendo bien', 'Comprendo totalmente'],
-    ['Inmanejable', 'Difícil de manejar', 'A veces manejable', 'Manejable', 'Muy manejable'],
-    ['Nada motivado/a', 'Poco motivado/a', 'Medianamente motivado/a', 'Motivado/a', 'Muy motivado/a'],
-  ],
-  60: [
-    ['No ha mejorado', 'Ha mejorado poco', 'Ha mejorado en parte', 'Ha mejorado bastante', 'Ha mejorado mucho'],
-    ['Ninguna autonomía', 'Poca autonomía', 'Autonomía media', 'Bastante autonomía', 'Total autonomía'],
-    ['Nada favorable', 'Poco favorable', 'Medianamente favorable', 'Favorable', 'Muy favorable'],
-    ['Nada cómodo/a', 'Poco cómodo/a', 'Medianamente cómodo/a', 'Cómodo/a', 'Muy cómodo/a'],
-    ['Muy desequilibradas', 'Desequilibradas', 'Algo equilibradas', 'Equilibradas', 'Muy equilibradas'],
-  ],
-  90: [
-    ['Nada adaptado/a', 'Poco adaptado/a', 'Medianamente adaptado/a', 'Adaptado/a', 'Muy adaptado/a'],
-    ['Nada valorado/a', 'Poco valorado/a', 'Medianamente valorado/a', 'Valorado/a', 'Muy valorado/a'],
-    ['Ninguna oportunidad', 'Pocas oportunidades', 'Algunas oportunidades', 'Varias oportunidades', 'Muchas oportunidades'],
-    ['Nada dispuesto/a', 'Poco dispuesto/a', 'Medianamente dispuesto/a', 'Dispuesto/a', 'Muy dispuesto/a'],
-    ['Nada interesado/a', 'Poco interesado/a', 'Medianamente interesado/a', 'Interesado/a', 'Muy interesado/a'],
-  ],
-};
