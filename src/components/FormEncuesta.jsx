@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { ABIER, CERR, EMOJI, ESCALA_L, NIVELES, REALIZADO } from '../lib/constantes'
+import { ABIER, ALTERN, CERR, EMOJI, ESCALA_L, NIVELES, REALIZADO } from '../lib/constantes'
 import { clasificar } from '../lib/clasificar'
 import { hoy, nivelAuto, prom, sx, uniq } from '../lib/utils'
 import { IconClose } from './Icons'
@@ -95,13 +95,12 @@ export default function FormEncuesta({ col, encuesta, etapa, puedeEditar, puedeB
                 <span className="qtext"><b>{i + 1}.</b> {q[1]}</span>
                 <div className="emos">
                   {[1, 2, 3, 4, 5].map(v => (
-                    <button key={v} className={'emo' + (f.r[i] === v ? ' on' : '')} aria-pressed={f.r[i] === v} data-v={v} aria-label={`${v} — ${ESCALA_L[v]}`}
+                    <button key={v} className={'emo' + (f.r[i] === v ? ' on' : '')} aria-pressed={f.r[i] === v} data-v={v} aria-label={`${v} — ${ALTERN[etapa][i][v - 1]}`}
                       disabled={ro || busy} onClick={() => { setErr(''); setF(x => ({ ...x, r: x.r.map((z, j) => (j === i ? v : z)) })) }}>
-                      <span className="emoi" aria-hidden="true">{EMOJI[v]}</span><span className="emon">{v}</span>
+                      <span className="emoi" aria-hidden="true">{EMOJI[v]}</span><span className="emon">{v}</span><span className="emobub" aria-hidden="true">{ALTERN[etapa][i][v - 1]}</span>
                     </button>
                   ))}
-                  <span className="emotip" aria-hidden="true"><span className="emotit">Alternativas</span>{[1, 2, 3, 4, 5].map(v => <span key={v} data-v={v} className={"emoopt" + (f.r[i] === v ? " on" : "")}><span className="emoi2">{EMOJI[v]}</span><b>{v}</b>{ESCALA_L[v]}</span>)}</span>
-                  <span className="emosel">{f.r[i] ? f.r[i] + ' · ' + ESCALA_L[f.r[i]] : 'Sin seleccionar'}</span>
+                  <span className="emosel">{f.r[i] ? f.r[i] + ' · ' + ALTERN[etapa][i][f.r[i] - 1] : 'Sin seleccionar'}</span>
                 </div>
               </div>
             ))}
