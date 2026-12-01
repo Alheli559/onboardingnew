@@ -95,11 +95,12 @@ export default function FormEncuesta({ col, encuesta, etapa, puedeEditar, puedeB
                 <span className="qtext"><b>{i + 1}.</b> {q[1]}</span>
                 <div className="emos">
                   {[1, 2, 3, 4, 5].map(v => (
-                    <button key={v} className={'emo' + (f.r[i] === v ? ' on' : '')} aria-pressed={f.r[i] === v} aria-label={`${v} — ${ESCALA_L[v]}`} title={ESCALA_L[v]}
+                    <button key={v} className={'emo' + (f.r[i] === v ? ' on' : '')} aria-pressed={f.r[i] === v} data-v={v} aria-label={`${v} — ${ESCALA_L[v]}`}
                       disabled={ro || busy} onClick={() => { setErr(''); setF(x => ({ ...x, r: x.r.map((z, j) => (j === i ? v : z)) })) }}>
                       <span className="emoi" aria-hidden="true">{EMOJI[v]}</span><span className="emon">{v}</span>
                     </button>
                   ))}
+                  <span className="emotip" aria-hidden="true"><span className="emotit">Alternativas</span>{[1, 2, 3, 4, 5].map(v => <span key={v} data-v={v} className={"emoopt" + (f.r[i] === v ? " on" : "")}><span className="emoi2">{EMOJI[v]}</span><b>{v}</b>{ESCALA_L[v]}</span>)}</span>
                   <span className="emosel">{f.r[i] ? f.r[i] + ' · ' + ESCALA_L[f.r[i]] : 'Sin seleccionar'}</span>
                 </div>
               </div>
